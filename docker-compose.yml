@@ -1,0 +1,20 @@
+services:
+  egtube:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: egtube
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - DATA_DIR=/app/data
+      - DOWNLOADS_DIR=/app/downloads
+      - JWT_SECRET=egtube_super_secure_jwt_secret_key_change_me_in_production
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=admin
+      - ADMIN_EMAIL=sjlim02255@gmail.com
+    volumes:
+      # [중요] 컨테이너 재시작 및 재생성 시에도 영구 보존되는 볼륨
+      - ./data:/app/data
+      - ./downloads:/app/downloads
