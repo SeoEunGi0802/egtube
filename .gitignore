@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Node
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Application Persistence (Don't commit local media & db to git)
+data/*.db
+data/cookies.txt
+downloads/*
+!downloads/.gitkeep
+
+# Environment
+.env
+.DS_Store
+
+.idea
